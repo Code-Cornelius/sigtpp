@@ -1,0 +1,36 @@
+# SigTPP production run: single seed, single sig_degree, no ablation.
+# Paper degree ablation: sigtpp_degree_ablation.yaml.
+version: sigtpp
+seeds: [ 42 ]
+gpu_id: [ 0 ]
+epochs: 40_001
+patience: 6000
+period_log: 20
+period_plotting_in_logs: 50
+verbose: False
+server_training: True
+diagnostic_only: False        # True: skip training, evaluate an existing checkpoint only
+# skip_diagnostics: True      # train, then skip the eval/test phase (CI / smoke tests)
+n_bootstraps: 20
+refine_best_n_bootstraps: 100
+evaluate_top_n_on_test: 1
+keep_top_k_models: 10
+output_dir: "test/paper_experiments"
+
+parameter_sets:
+  lr_gen: [ 1.0e-3, 5.0e-4, 1.0e-4 ]
+  # Absolute degree (detector off). Alternative: comment out sig_degree and use
+  # relative_sig_degree -- the detector picks the largest usable degree (<=10) and
+  # the train degree is that + relative_sig_degree.
+  sig_degree: [ 8 ]
+  # Legacy signature cutoff. Try [1.0e-7]; for >1e-7 use e.g. [1.0e-6].
+  # [null] opts the signature scaler into the dtype-based cutoff; path scalers keep 1e-8.
+  signature_std_threshold: [ 1.0e-8 ]
+  # relative_sig_degree: [ -2, -1, 0, 1 ]
+  concentration_factor: [ 1.0 ]
+  hid_size_rep: [ 16, 32 ]
+  use_teacher_forcing: [ False, True ]
+  terminal_anchor: [ "free_endpoint", "residual" ]
+  detach_cum_channel: [ False, True ]
+  mark_loss_weight: [ 0.1 ]
+  use_lr_scheduler: [ False ]

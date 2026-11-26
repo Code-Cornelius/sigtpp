@@ -1,0 +1,14 @@
+# Per-dataset overrides merged under the shared model config (e.g. configs/sigtpp.yaml).
+# Top-level keys only: parameter_sets here would be clobbered by the shared model config
+# (see load_experiment_config's shallow merge).
+#
+# `experiment_type` is injected by load_experiment_config from this directory name
+# (`stationary_renewal`), which is the name registered in
+# settings/stationary_renewal.py. Do not set it here: the loader pops it.
+#
+# Stationary renewal process: i.i.d. lognormal inter-arrivals with mean 1 and
+# standard deviation `std`. Sequences are sampled on the horizon [0, time_max),
+# so their length varies.
+time_max: 20.0
+data_size: 2000
+std: 6.0

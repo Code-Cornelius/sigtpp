@@ -1,0 +1,31 @@
+# SigTPP degree ablation: sweeps sig_degree and evaluates each degree's validation
+# winner on test (res_ablation/), in addition to the overall validation winner.
+# Needs >1 sig_degree below, else the report is a single row (not an ablation).
+version: sigtpp
+seeds: [ 42 ]
+gpu_id: [ 0 ]
+epochs: 40_001
+patience: 6000
+period_log: 20
+period_plotting_in_logs: 50
+verbose: False
+server_training: True
+diagnostic_only: False        # True: skip training, evaluate an existing checkpoint only
+n_bootstraps: 1
+refine_best_n_bootstraps: 100
+ablation_axis: sig_degree
+keep_top_k_models: -1
+output_dir: "test/paper_experiments"
+
+parameter_sets:
+  lr_gen: [ 1.0e-2, 1.0e-3, 1.0e-4 ]
+  sig_degree: [ 2, 3, 4, 5, 6, 8 ]   # 8 = the sigtpp.yaml production degree, for reference
+  # Legacy cutoff; try [1.0e-7], or [1.0e-6] for >1e-7. [null] keeps the dtype-based rule.
+  signature_std_threshold: [ 1.0e-8 ]
+  concentration_factor: [ 1.0 ]
+  hid_size_rep: [ 16, 32 ]
+  use_teacher_forcing: [ False, True ]
+  terminal_anchor: [ "free_endpoint" ]
+  detach_cum_channel: [ False ]
+  mark_loss_weight: [ 0.1 ]
+  use_lr_scheduler: [ False ]

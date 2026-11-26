@@ -1,0 +1,10 @@
+# Tested versions (Python 3.8). Only torch is needed to import and train the package.
+torch==1.9.0
+# Plots and the demo notebook.
+numpy==1.24.4
+matplotlib==3.7.3
+seaborn==0.13.2
+jupyter
+tqdm>=4.61.1
+# Only to download Taxi when data/easytpp/taxi/ is missing.
+datasets==3.1.0

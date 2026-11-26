@@ -1,0 +1,39 @@
+version: sigreg
+seeds: [ 42 ]
+gpu_id: [ 0 ]
+epochs: 40_001
+patience: 6000
+period_log: 20
+period_plotting_in_logs: 50
+verbose: False
+server_training: True
+diagnostic_only: False
+n_bootstraps: 1
+refine_best_n_bootstraps: 100
+ablation_axis: lambda_regression
+evaluate_winner_on_test: False
+# Keep the full grid's checkpoints for later ablation analysis.
+keep_top_k_models: -1
+
+output_dir: "test/paper_experiments"
+
+parameter_sets:
+  lr_gen: [ 1.0e-3 , 1.0e-4 ]
+  sig_degree: [ 8 ]
+  # Legacy signature cutoff. Try [1.0e-7]; for >1e-7 use e.g. [1.0e-6].
+  # [null] opts the signature scaler into the dtype-based cutoff; path scalers keep 1e-8.
+  signature_std_threshold: [ 1.0e-8 ]
+  concentration_factor: [ 1.0 ]
+  hid_size_rep: [ 32 ]
+  # Keep the signature-Wasserstein branch unconditionally generated. The
+  # supervised branch is always teacher-forced inside ArchitectureSigReg.
+  use_teacher_forcing: [ False ]
+  terminal_anchor: [ "free_endpoint" ]
+  detach_cum_channel: [ False ]
+  mark_loss_weight: [ 0.1 ]
+  use_lr_scheduler: [ True ]
+
+  # sigreg:
+  regression_loss_type: [ "mae", "mse" ]
+  lambda_regression: [ 0.0, 0.1, 1.0 ]
+  noise_mode: [ "existing", "fixed" ]

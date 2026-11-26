@@ -11,6 +11,11 @@
   <a href="https://arxiv.org/abs/2607.06652"><img alt="arXiv: 2607.06652" src="https://img.shields.io/badge/arXiv-2607.06652-b31b1b.svg"></a>
 </p>
 
+<p>
+  <a href="sigtpp-neurips-2026-paper.pdf">Paper (PDF)</a> &middot;
+  <a href="sigtpp-neurips-2026-poster.pdf">Poster (PDF)</a>
+</p>
+
 <img src="assets/readme/embedding.png" alt="The interarrival embedding Φ turns a counting staircase into a continuous path" width="360">
 
 <em>The interarrival embedding Φ maps a counting path to a continuous path.</em>
